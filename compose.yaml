@@ -1,0 +1,60 @@
+name: property-maintenance-automation
+
+services:
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: property_maintenance
+      POSTGRES_USER: property_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U property_user -d property_maintenance"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  nocobase:
+    image: nocobase/nocobase:2.1.31
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:13007:80"
+    environment:
+      APP_KEY: ${NOCOBASE_APP_KEY}
+      DB_DIALECT: postgres
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_DATABASE: property_maintenance
+      DB_USER: property_user
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+      TZ: Asia/Taipei
+    volumes:
+      - nocobase_storage:/app/nocobase/storage
+
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:2.20.7
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5689:5678"
+    environment:
+      GENERIC_TIMEZONE: Asia/Taipei
+      TZ: Asia/Taipei
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY}
+    volumes:
+      - n8n_data:/home/node/.n8n
+
+  mailpit:
+    image: axllent/mailpit:latest
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8027:8025"
+
+volumes:
+  postgres_data:
+  nocobase_storage:
+  n8n_data:

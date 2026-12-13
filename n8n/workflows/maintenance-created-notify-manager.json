@@ -1,0 +1,66 @@
+{
+  "name": "維修案件新增通知管理員",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "maintenance-created",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "357d7c92-1159-478b-90d5-d8e19589c93e",
+      "name": "Webhook",
+      "webhookId": "f8f07741-2705-45d4-b442-8c24ddb4439f"
+    },
+    {
+      "parameters": {
+        "fromEmail": "property@example.test",
+        "toEmail": "manager@example.test",
+        "subject": "新維修案件通知",
+        "emailFormat": "text",
+        "text": "=有一筆新的維修案件。\n\n案件編號：{{ $json.body.id }}\n維修標題：{{ $json.body.title }}\n\n請至物業管理系統查看案件。",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "0ca6b374-4478-4bf0-938b-b881211c0eec",
+      "name": "Send an Email",
+      "webhookId": "8163bd9d-3ca0-41ce-b90f-1ca493f156e0"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Send an Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "af0b8c97-5e26-4b50-b4e1-10b461ee76ed",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "80bae3537d6b48d83683387bf4b46aa693dfe176774de71e240858edfb4f1422"
+  },
+  "id": "FOGftXjZ2MwIj7oq",
+  "tags": []
+}

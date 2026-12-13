@@ -1,0 +1,66 @@
+{
+  "name": "維修案件狀態變更通知住戶",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "maintenance-status-changed",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "9614aaaf-ffbc-4257-9273-34d79d9b2f09",
+      "name": "Webhook",
+      "webhookId": "ee6b1ff0-2c88-4e1b-8b97-8eb4d437d88f"
+    },
+    {
+      "parameters": {
+        "fromEmail": "property@example.test",
+        "toEmail": "={{ $json.body.resident_email }}",
+        "subject": "維修案件狀態更新通知",
+        "emailFormat": "text",
+        "text": "=您好，您的維修案件狀態已更新。\n\n案件編號：{{ $json.body.id }}\n維修標題：{{ $json.body.title }}\n目前狀態：{{ { pending: '待處理', in_progress: '處理中', completed: '已完成', cancelled: '已取消' }[$json.body.status] || '狀態待確認' }}\n\n請登入物業管理系統查看詳細進度。",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "84db5d9f-5484-4c44-85ed-bcc87c31e961",
+      "name": "Send an Email",
+      "webhookId": "ce05e699-c7c5-4ebc-8e89-9f7ea3b05721"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Send an Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "7c79c896-5ef5-438c-875d-48f75b36de6c",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "80bae3537d6b48d83683387bf4b46aa693dfe176774de71e240858edfb4f1422"
+  },
+  "id": "KVoOjYGDiQ5fc9qd",
+  "tags": []
+}
